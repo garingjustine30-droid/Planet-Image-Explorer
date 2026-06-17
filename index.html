@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Image Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+    <header>
+        <div class="header-cosmic-decorations">
+            <div class="top-full-moon">🌕</div>
+            <div class="top-half-moon">🌙</div>
+            <div class="top-saturn">🪐</div>
+
+            <div class="top-star ts1">⭐</div>
+            <div class="top-star ts2">✨</div>
+            <div class="top-star ts3">⭐</div>
+            <div class="top-star ts4">✨</div>
+            <div class="top-star ts5">⭐</div>
+            <div class="top-star ts6">✨</div>
+            <div class="top-star ts7">⭐</div>
+            <div class="top-star ts8">✨</div>
+        </div>
+
+        <div class="header-container container">
+            <div class="logo-container">
+                <span class="logo-accent">PLANET</span>
+                <span class="logo-main">IMAGE EXPLORER</span>
+            </div>
+            <nav class="header-nav">
+                <a href="#about-panel" id="about-nav-trigger" class="nav-link">ℹ️ About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="apod-panel" class="apod-container">
+            <div class="apod-header">
+                <span class="apod-badge">🚀 NASA Gallery Highlight</span>
+            </div>
+            <div class="apod-content">
+                <div class="apod-media" id="apod-media-container">
+                    <div class="apod-skeleton"></div>
+                </div>
+                <div class="apod-details">
+                    <h2 id="apod-title">Loading Today's Cosmic Content...</h2>
+                    <p class="apod-date" id="apod-date"></p>
+                    <p id="apod-explanation" class="apod-explanation"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls-panel">
+            <div class="filter-group">
+                <span class="label">Categories:</span>
+                <div class="planet-filters">
+                    <button class="tag-btn active" data-planet="all">🌌 Show All</button>
+                    <button class="tag-btn" data-planet="Mars">🔴 Mars</button>
+                    <button class="tag-btn" data-planet="Moon">🌕 Moon</button>
+                    <button class="tag-btn" data-planet="Sun">☀️ Sun</button>
+                    <button class="tag-btn" data-planet="Saturn">🪐 Saturn</button>
+                </div>
+            </div>
+
+            <div class="search-group">
+                <input type="text" id="deep-search-input" placeholder="Search for a planet (e.g., Jupiter, Venus, Neptune)...">
+                <button id="deep-search-btn" class="primary-btn">Search</button>
+            </div>
+        </section>
+
+        <div id="status-console" class="hidden"></div>
+
+        <section id="results-engine" class="results-grid"></section>
+        
+        <div class="about-wrapper">
+            <div class="bottom-cosmic-decorations">
+                <div class="side-moon">🔵</div>
+                <div class="side-mars">🔴</div>
+                <div class="bottom-jupiter">🪐</div>
+                <div class="bottom-sun">☀️</div>
+                
+                <div class="bottom-star bs1">⭐</div>
+                <div class="bottom-star bs2">✨</div>
+                <div class="bottom-star bs3">⭐</div>
+                <div class="bottom-star bs4">✨</div>
+                <div class="bottom-star bs5">⭐</div>
+                <div class="bottom-star bs6">✨</div>
+            </div>
+
+            <section id="about-panel" class="about-simple-container">
+                <h2>About</h2>
+                <p class="about-lead">Planet Image Explorer tool for cosmic data discovery and space asset visualization.</p>
+                <p class="about-sub">This system uses NASA Open Data APIs (APOD and Image Library) for real-time space telemetry and asset retrieval.</p>
+            </section>
+        </div>
+        
+    </main>
+
+    <div id="asset-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <div class="modal-body">
+                <div class="modal-media-container">
+                    <img id="modal-image" src="" alt="NASA Space Asset">
+                </div>
+                <div class="modal-meta-pane">
+                    <h2 id="modal-title">---</h2>
+                    <p class="meta-tag">NASA ID: <span id="modal-id">---</span></p>
+                    <p class="meta-tag">Date Captured: <span id="modal-date">---</span></p>
+                    <div id="modal-description" class="full-description">---</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p></p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
